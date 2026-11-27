@@ -26,3 +26,9 @@ and publishes `_site/` to GitHub Pages. See the deployment notes below.
 
 `preview.html` is a local design reference only and is **not** part of the build.
 
+
+## Managing content with Claude
+
+Start a chat in the "Spamboy" Claude project (desktop, web or phone) and say what
+you want, e.g. "New post:" followed by the text. The rules Claude follows are in
+`CLAUDE.md` and `.claude/skills/spamboy-content/SKILL.md`.

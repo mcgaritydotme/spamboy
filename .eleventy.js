@@ -13,6 +13,12 @@ function toDate(d) {
 }
 
 module.exports = function (eleventyConfig) {
+  // ----- Repo docs are not site content -----
+  // Without these, every Markdown file here would be published as a page.
+  eleventyConfig.ignores.add("README.md");
+  eleventyConfig.ignores.add("CLAUDE.md");
+  eleventyConfig.ignores.add(".claude/**");
+
   // ----- Passthrough assets -----
   eleventyConfig.addPassthroughCopy({ "public/css": "css" });
   eleventyConfig.addPassthroughCopy({ "public/js": "js" });
