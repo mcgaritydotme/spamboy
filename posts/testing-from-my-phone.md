@@ -4,7 +4,7 @@ date: 2026-11-27
 excerpt: "testing from my phone"
 tags:
   - notes
-draft: false
+draft: true
 ---
 testing from my phone
 
