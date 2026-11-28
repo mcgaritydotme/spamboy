@@ -12,7 +12,9 @@ to add media, use the `spamboy-content` skill
 - **His words are his words.** Publish supplied text as written. Fix only
   Markdown structure. List suspected typos and let him decide.
 - **Preview, then wait.** Show the preview described in the skill and wait for
-  "publish" (or "draft") before pushing anything to `main`.
+  "publish" before pushing anything to `main`.
+- **Drafts live in Bear** (`#Blog/Drafts`), never in the repo. Nothing on
+  `main` is private.
 - **Content goes straight to `main`.** No branch or pull request for posts,
   pages and media once approved. This is McG's standing instruction.
 - **Theme and config changes** (`_includes/`, `public/css`, `public/js`,

@@ -11,8 +11,8 @@ description: Create, edit, publish, unpublish or delete Spamboy blog posts and p
 | --- | --- |
 | "New post" + text | New file in `posts/` |
 | "New page" + text | New root `<slug>.md` |
-| "Draft this" | `draft: true`, push after preview |
-| "Publish the draft X" | `draft: false`, set `date` to today |
+| "Draft this" | Save it as a Bear note tagged `#Blog/Drafts` (see section 9). No repo change |
+| "Publish the draft X" | Read the Bear draft, create the file with `draft: false` and today's `date`, then Preview and Ship |
 | "Edit / fix X" | Change only what he asked; keep `date` and filename |
 | "Update my now page" | Edit `now.md` |
 | "Unpublish X" | `draft: true` (the URL will 404) |
@@ -150,10 +150,34 @@ git commit -m "Post: <title>"          # or Page: / Edit: / Draft: / Remove:
 git pull --rebase && npm run build && git push origin HEAD:main
 ```
 
+After a draft from Bear goes live, ask whether to archive its Bear note.
+
 Then check the deploy (`gh run list --limit 1`, or the GitHub tools) and report
 success with a link to the live URL. If the push or deploy fails, say exactly
 what failed. If this session can only push to its own branch, open a pull
 request and give him the link to merge.
 
-Images in a draft are publicly reachable once on `main`, even though the draft
-page isn't. Mention that when drafting with media.
+Anything on `main` is public, including files of a page marked `draft: true`.
+That is why drafts live in Bear and photos are processed only at publish time.
+
+## 9. Drafts in Bear
+
+Drafts never go into the repo. Each one is a Bear note:
+
+```markdown
+# Title Here
+#Blog/Drafts
+
+excerpt: One short line in his voice.
+tags: notes
+
+Body in Markdown. Photos noted as [photo: what it shows].
+```
+
+- Create, read and update drafts with the Bear tools. Search `#Blog/Drafts`
+  before creating one, so a draft isn't duplicated.
+- Photos stay out of Bear drafts. He attaches them in the chat at publish
+  time, and they go through `scripts/add-image.py` as usual.
+- When he asks to see a draft, render it as an artifact styled like the site.
+- Bear on his iPhone syncs to the Mac only after the app opens there. If a
+  draft looks out of date, say so instead of guessing.
